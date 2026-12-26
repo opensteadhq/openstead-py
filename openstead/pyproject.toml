@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openstead"
+version = "0.1.0"
+description = "Python client for Openstead projects"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["supabase==2.34.3"]
+
+[project.urls]
+Homepage = "https://openstead.tech/docs"
+Repository = "https://github.com/opensteadhq/openstead-py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/openstead"]

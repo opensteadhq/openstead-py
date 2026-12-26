@@ -1,16 +1,20 @@
-# Connect Python to Openstead Studio
+# Openstead Python SDK
 
-Copy the **Project URL** and **publishable or anon key** from Studio’s Connect dialog. Use the project gateway URL, with no `/rest/v1` suffix. Keep service-role keys out of browser, mobile, and agent configurations.
-
-Local preview gateway URLs only work on the Studio host. Use a host-side client during local development and a reachable HTTPS project URL for remote devices or deployed apps. Local browser apps may use loopback development origins.
-
-Install the `supabase` package from PyPI.
+Use the project URL and publishable key from **Connect** in Openstead Studio.
+The client provides Data API, Auth, Storage, Realtime, and Functions through
+the compatible protocol client.
 
 ```python
-from supabase import create_client
+import os
 
-client = create_client(project_url, publishable_key)
+from openstead import create_client
+
+client = create_client(
+    os.environ["OPENSTEAD_URL"],
+    os.environ["OPENSTEAD_PUBLISHABLE_KEY"],
+)
 response = client.table("example").select("*").limit(1).execute()
 ```
 
-Replace `example` in sample queries with a table your project exposes and permits through RLS.
+Replace `example` with a table accessible under your project's row-level
+security policies. Use `acreate_client` in async applications.
